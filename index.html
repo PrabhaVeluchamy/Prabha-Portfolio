@@ -1,0 +1,871 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Prabha Veluchamy | AI & Computer Science Portfolio</title>
+
+  <meta
+    name="description"
+    content="Portfolio of Prabha Veluchamy — Assistant Professor, AI & ML enthusiast, Python developer, and Generative AI project developer."
+  />
+
+  <style>
+    :root {
+      --primary: #6c63ff;
+      --secondary: #00bcd4;
+      --dark: #101426;
+      --text: #273044;
+      --muted: #667085;
+      --light: #f6f7fb;
+      --white: #ffffff;
+      --border: #e5e7eb;
+      --shadow: 0 12px 30px rgba(16, 20, 38, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--light);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-content {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      color: var(--primary);
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .hero {
+      padding: 100px 0;
+      background:
+        radial-gradient(circle at top right, rgba(108, 99, 255, 0.16), transparent 35%),
+        linear-gradient(135deg, #ffffff, #f0f1ff);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      color: var(--primary);
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 {
+      color: var(--dark);
+      font-size: clamp(2.3rem, 5vw, 4.3rem);
+      line-height: 1.1;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin-bottom: 28px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: 0.25s ease;
+    }
+
+    .button-primary {
+      color: var(--white);
+      background: var(--primary);
+    }
+
+    .button-primary:hover {
+      background: #554de0;
+      transform: translateY(-2px);
+    }
+
+    .button-outline {
+      color: var(--primary);
+      background: var(--white);
+      border-color: var(--primary);
+    }
+
+    .button-outline:hover {
+      background: #efeeff;
+    }
+
+    .hero-card {
+      background: var(--white);
+      padding: 32px;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .hero-card h3 {
+      color: var(--dark);
+      margin-bottom: 15px;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      list-style: none;
+    }
+
+    .skill-list li {
+      padding: 7px 11px;
+      border-radius: 20px;
+      color: #3730a3;
+      background: #eef0ff;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-heading h2 {
+      color: var(--dark);
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+    }
+
+    .content-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .content-card h3 {
+      color: var(--dark);
+      margin-bottom: 14px;
+    }
+
+    .content-card p {
+      color: var(--muted);
+    }
+
+    .projects {
+      background: #ffffff;
+    }
+
+    .project-filter {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .filter-button {
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--text);
+      padding: 9px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .filter-button.active,
+    .filter-button:hover {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .project-banner {
+      min-height: 135px;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      font-size: 2.6rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+    }
+
+    .project-content {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 23px;
+    }
+
+    .project-content h3 {
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    .project-content p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 15px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 20px;
+    }
+
+    .tags span {
+      padding: 5px 8px;
+      border-radius: 6px;
+      color: #344054;
+      background: #f0f2f5;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .project-actions {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    .small-button {
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .small-button.primary {
+      color: var(--white);
+      background: var(--primary);
+    }
+
+    .small-button.secondary {
+      color: var(--primary);
+      background: #eef0ff;
+    }
+
+    .contact {
+      background: linear-gradient(135deg, #101426, #20284a);
+      color: var(--white);
+    }
+
+    .contact .section-heading h2,
+    .contact .section-heading p {
+      color: var(--white);
+    }
+
+    .contact-card {
+      max-width: 750px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 25px;
+    }
+
+    .contact-links a {
+      padding: 11px 17px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 10px;
+      font-weight: 700;
+    }
+
+    .contact-links a:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    footer {
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+      background: var(--white);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 950px) {
+      .hero-grid,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero {
+        padding: 75px 0;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .nav-content {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 18px 0;
+      }
+
+      .nav-links {
+        gap: 13px;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card,
+      .content-card {
+        padding: 23px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a class="logo" href="#home">Prabha.dev</a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">AI • Computer Science • Teaching</div>
+
+          <h1>
+            Hello, I'm <span>Prabha Veluchamy</span>
+          </h1>
+
+          <p>
+            Assistant Professor and technology enthusiast specializing in
+            Artificial Intelligence, Machine Learning, Python, Computer Vision,
+            Data Analytics, and Generative AI.
+          </p>
+
+          <div class="hero-buttons">
+            <a class="button button-primary" href="#projects">
+              Explore My Projects
+            </a>
+
+            <a
+              class="button button-outline"
+              href="https://github.com/PrabhaVeluchamy"
+              target="_blank"
+              rel="noopener"
+            >
+              View GitHub
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <h3>Technical Interests</h3>
+
+          <ul class="skill-list">
+            <li>Python</li>
+            <li>Artificial Intelligence</li>
+            <li>Machine Learning</li>
+            <li>Computer Vision</li>
+            <li>Generative AI</li>
+            <li>Data Analytics</li>
+            <li>FastAPI</li>
+            <li>Streamlit</li>
+            <li>React</li>
+            <li>Teaching & Research</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <h2>About Me</h2>
+          <p>Academic background, technical interests, and professional focus</p>
+        </div>
+
+        <div class="about-grid">
+          <article class="content-card">
+            <h3>Professional Profile</h3>
+            <p>
+              I am an Assistant Professor with an academic and technical
+              interest in Artificial Intelligence, Machine Learning,
+              programming, and emerging technologies. I enjoy teaching
+              computer science concepts through practical examples and
+              project-based learning.
+            </p>
+          </article>
+
+          <article class="content-card">
+            <h3>Current Focus</h3>
+            <p>
+              My current focus includes Generative AI, computer vision,
+              intelligent applications, data analytics, software development,
+              and research-oriented project work.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects" id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Featured Projects</h2>
+          <p>Selected academic, internship, AI, and computer-vision projects</p>
+        </div>
+
+        <div class="project-filter">
+          <button class="filter-button active" data-filter="all">All</button>
+          <button class="filter-button" data-filter="ai">AI & ML</button>
+          <button class="filter-button" data-filter="computer-vision">
+            Computer Vision
+          </button>
+          <button class="filter-button" data-filter="web">
+            Web Applications
+          </button>
+          <button class="filter-button" data-filter="generative-ai">
+            Generative AI
+          </button>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card" data-category="ai">
+            <div class="project-banner">CP</div>
+
+            <div class="project-content">
+              <h3>CampusPilot AI</h3>
+
+              <p>
+                Student-focused academic application for GPA calculation and
+                academic performance management.
+              </p>
+
+              <div class="tags">
+                <span>Python</span>
+                <span>Streamlit</span>
+                <span>FastAPI</span>
+                <span>SQLAlchemy</span>
+              </div>
+
+              <div class="project-actions">
+                <a class="small-button secondary" href="#" aria-disabled="true">
+                  Demo Pending
+                </a>
+                <a
+                  class="small-button primary"
+                  href="https://github.com/PrabhaVeluchamy"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="computer-vision">
+            <div class="project-banner">AD</div>
+
+            <div class="project-content">
+              <h3>Autism Detection System</h3>
+
+              <p>
+                Computer-vision project involving facial-expression analysis,
+                emotion classification, CNN models, and eye tracking.
+              </p>
+
+              <div class="tags">
+                <span>Python</span>
+                <span>TensorFlow</span>
+                <span>CNN</span>
+                <span>MediaPipe</span>
+              </div>
+
+              <div class="project-actions">
+                <a class="small-button secondary" href="#" aria-disabled="true">
+                  Demo Pending
+                </a>
+                <a
+                  class="small-button primary"
+                  href="https://github.com/PrabhaVeluchamy"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="web">
+            <div class="project-banner">SM</div>
+
+            <div class="project-content">
+              <h3>SpeakMate AI</h3>
+
+              <p>
+                Interactive English-speaking practice application using speech
+                technologies and a web-based learning interface.
+              </p>
+
+              <div class="tags">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+                <span>Web Speech API</span>
+                <span>FastAPI</span>
+              </div>
+
+              <div class="project-actions">
+                <a
+                  class="small-button secondary"
+                  href="https://github.com/PrabhaVeluchamy/SpeakMate-AI"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Repository
+                </a>
+                <a
+                  class="small-button primary"
+                  href="https://github.com/PrabhaVeluchamy/SpeakMate-AI"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="computer-vision">
+            <div class="project-banner">MB</div>
+
+            <div class="project-content">
+              <h3>MagicBloom</h3>
+
+              <p>
+                Creative visual application combining hand tracking, animated
+                flowers, particle effects, and interactive rendering.
+              </p>
+
+              <div class="tags">
+                <span>Python</span>
+                <span>OpenCV</span>
+                <span>MediaPipe</span>
+                <span>Particles</span>
+              </div>
+
+              <div class="project-actions">
+                <a
+                  class="small-button secondary"
+                  href="https://github.com/PrabhaVeluchamy/Magical-Bloom"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Repository
+                </a>
+                <a
+                  class="small-button primary"
+                  href="https://github.com/PrabhaVeluchamy/Magical-Bloom"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="computer-vision">
+            <div class="project-banner">MH</div>
+
+            <div class="project-content">
+              <h3>MagicHandAI</h3>
+
+              <p>
+                Interactive hand-tracking project featuring gesture recognition,
+                spell effects, particles, portals, HUD components, and gameplay.
+              </p>
+
+              <div class="tags">
+                <span>Python</span>
+                <span>Computer Vision</span>
+                <span>Gestures</span>
+                <span>Interactive Graphics</span>
+              </div>
+
+              <div class="project-actions">
+                <a
+                  class="small-button secondary"
+                  href="https://github.com/PrabhaVeluchamy/MagicalHand-AI"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Repository
+                </a>
+                <a
+                  class="small-button primary"
+                  href="https://github.com/PrabhaVeluchamy/MagicalHand-AI"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="generative-ai">
+            <div class="project-banner">AG</div>
+
+            <div class="project-content">
+              <h3>AuraGen</h3>
+
+              <p>
+                Generative AI internship project exploring self-healing user
+                interfaces through user-friction analysis and AI-powered code
+                generation.
+              </p>
+
+              <div class="tags">
+                <span>React</span>
+                <span>WebSockets</span>
+                <span>LangChain</span>
+                <span>Generative AI</span>
+              </div>
+
+              <div class="project-actions">
+                <a
+                  class="small-button secondary"
+                  href="YOUR_AURAGEN_GITHUB_URL"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Repository
+                </a>
+                <a
+                  class="small-button primary"
+                  href="YOUR_AURAGEN_GITHUB_URL"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Let's Connect</h2>
+          <p>
+            Interested in AI, computer vision, education, research, or
+            collaborative projects? Feel free to connect.
+          </p>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-links">
+            <a
+              href="https://github.com/PrabhaVeluchamy"
+              target="_blank"
+              rel="noopener"
+            >
+              GitHub
+            </a>
+            <a
+            class="button button-primary"
+            href="assets/Prabha-Veluchamy-Resume.pdf"
+            download
+            >
+             Download Resume
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/sriram-gandhi-prabha-veluchamy-abb316147/"
+              target="_blank"
+              rel="noopener"
+            >
+              LinkedIn
+            </a>
+
+            <a href="mailto:prabhasrivel1311@gmail.com">Email Me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Prabha Veluchamy. All rights reserved.
+  </footer>
+
+  <script>
+    const filterButtons = document.querySelectorAll(".filter-button");
+    const projectCards = document.querySelectorAll(".project-card");
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const selectedFilter = button.dataset.filter;
+
+        filterButtons.forEach((item) => {
+          item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        projectCards.forEach((card) => {
+          const category = card.dataset.category;
+
+          if (selectedFilter === "all" || category === selectedFilter) {
+            card.style.display = "flex";
+          } else {
+            card.style.display = "none";
+          }
+        });
+      });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
